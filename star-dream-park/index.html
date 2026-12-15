@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23153a56%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-size=%2242%22 text-anchor=%22middle%22 fill=%22%23ffcf5c%22%3E%E2%98%85%3C/text%3E%3C/svg%3E" />
+    <title>星梦乐园 · Star Dream Park</title>
+    <script type="module" crossorigin src="./assets/index-BPStmrcL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DNaPGeXU.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="fade"></div>
+
+      <!-- in-game HUD -->
+      <div id="hud" class="hidden">
+        <div id="brand">
+          <div class="brand-star">★</div>
+          <div>
+            <div class="brand-title">星梦乐园</div>
+            <div class="brand-sub">STAR DREAM PARK</div>
+          </div>
+        </div>
+
+        <div id="topbar">
+          <button id="btnMap" class="chip" title="导览图 (M)">导览图 <kbd>M</kbd></button>
+          <button id="btnHelp" class="chip" title="操作说明 (H)">帮助 <kbd>H</kbd></button>
+          <button id="btnCursor" class="chip" title="唤出 / 收回鼠标 (~)">唤出鼠标 <kbd>~</kbd></button>
+          <button id="btnSound" class="chip" title="声音开关">声音：开</button>
+        </div>
+
+        <div id="areaTag"><span id="areaDot"></span><span id="areaName">星梦广场</span></div>
+
+        <div id="crosshair"></div>
+        <div id="toast"></div>
+        <div id="cursorHint" class="hidden">鼠标已唤出 <span class="sep">·</span> 点击画面或按 <kbd>~</kbd> 收回鼠标</div>
+
+        <div id="prompt" class="hidden">
+          <span class="keycap">E</span>
+          <span id="promptText">体验</span>
+        </div>
+        <div id="passiveHint" class="hidden"></div>
+
+        <div id="controls">
+          <div class="ctrl-title">操作指南 <span>按 H 收起</span></div>
+          <div class="ctrl-grid">
+            <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移动</span></div>
+            <div><kbd>Shift</kbd><span>奔跑</span></div>
+            <div><kbd>Space</kbd><span>跳跃</span></div>
+            <div><kbd>C</kbd><span>蹲下 / 起身</span></div>
+            <div><kbd>Z</kbd><span>趴下 / 起身</span></div>
+            <div><kbd>鼠标</kbd><span>旋转视角</span></div>
+            <div><kbd>E</kbd><span>互动 / 登车 / 坐下</span></div>
+            <div><kbd>M</kbd><span>导览图 · 点击传送</span></div>
+            <div><kbd>R</kbd><span>回到入口</span></div>
+            <div><kbd>~</kbd><span>唤出 / 收回鼠标</span></div>
+            <div><kbd>Esc</kbd><span>暂停</span></div>
+          </div>
+        </div>
+
+        <!-- minimap -->
+        <div id="minimapWrap">
+          <canvas id="minimap" width="420" height="420"></canvas>
+          <div class="minimap-label">星梦导览图</div>
+        </div>
+
+        <!-- ride HUD -->
+        <div id="rideHud" class="hidden">
+          <div class="ride-head">
+            <div>
+              <div id="rideTitle">星穹飞车</div>
+              <div id="rideSub">Stellar Express</div>
+            </div>
+            <div id="rideState">乘坐中</div>
+          </div>
+          <div class="ride-bar"><div id="rideFill"></div></div>
+          <div id="rideHint">抓紧扶手，尽情尖叫！</div>
+          <div class="ride-tip"><kbd>鼠标</kbd> 自由环顾四周 <span class="dot">·</span> 按 <kbd>~</kbd> 可唤出鼠标 <span class="dot">·</span> 到站后自动返回入口</div>
+        </div>
+      </div>
+
+      <!-- big map -->
+      <div id="bigMap" class="hidden">
+        <div class="map-card">
+          <div class="map-card-head">
+            <div>
+              <div class="map-card-title">星梦乐园 · 导览图</div>
+              <div class="map-card-sub">点击设施标记或名称即可传送 · 星湖、中央广场与八大游乐设施</div>
+            </div>
+            <div class="map-close">按 <kbd>M</kbd> 关闭</div>
+          </div>
+          <canvas id="bigMapCanvas" width="1000" height="1000"></canvas>
+        </div>
+      </div>
+
+      <!-- start screen -->
+      <div id="start">
+        <div class="start-shade"></div>
+        <div class="start-inner">
+          <div class="start-left">
+            <div class="eyebrow"><span class="line"></span>THREE.JS 3D 互动游乐园</div>
+            <h1>星梦<span>乐园</span></h1>
+            <div class="en-title">STAR DREAM PARK</div>
+            <p class="lead">黄昏时分，星光与灯火一同亮起。以第三人称角色自由漫步园区，沿着台阶走上站台，坐进过山车、摩天轮与星湖游船，用第一人称视角收藏整座乐园的风景。</p>
+            <div class="feature-tags">
+              <span>8 大游乐设施</span><span>过山车第一人称</span><span>第三人称自由探索</span><span>全设施可游玩</span>
+            </div>
+            <div class="start-actions">
+              <button id="btnStart" class="btn-primary" disabled>
+                <span id="btnStartText">正在布置乐园…</span>
+              </button>
+              <div class="start-note">点击进入后鼠标将被锁定用于转动视角 · 按 <kbd>~</kbd> 唤出鼠标，<kbd>Esc</kbd> 暂停</div>
+            </div>
+          </div>
+          <div class="start-right">
+            <div class="ride-list-card">
+              <div class="ride-list-title">今日开放设施</div>
+              <div id="rideList" class="ride-list"></div>
+            </div>
+          </div>
+        </div>
+        <div class="start-footer">WASD 移动 · Shift 奔跑 · Space 跳跃 · C 蹲下 · Z 趴下 · E 互动 · M 导览图 · ~ 唤出鼠标</div>
+      </div>
+
+      <!-- pause screen -->
+      <div id="pause" class="hidden">
+        <div class="pause-card">
+          <div class="pause-title">游览暂停</div>
+          <div class="pause-sub">鼠标已释放。点击下方按钮继续探索星梦乐园。</div>
+          <button id="btnResume" class="btn-primary">继续游览</button>
+          <button id="btnRestart" class="btn-ghost">回到乐园入口</button>
+          <div class="pause-tip">提示：再次进入后移动鼠标即可转动视角；游戏中按 <kbd>~</kbd> 可随时唤出鼠标（不暂停），按 <kbd>H</kbd> 查看操作说明。</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

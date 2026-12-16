@@ -2,11 +2,14 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23153a56%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-size=%2242%22 text-anchor=%22middle%22 fill=%22%23ffcf5c%22%3E%E2%98%85%3C/text%3E%3C/svg%3E" />
     <title>星梦乐园 · Star Dream Park</title>
-    <script type="module" crossorigin src="./assets/index-BPStmrcL.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DNaPGeXU.css">
+    <script type="module" crossorigin src="./assets/index-Bm2qwf41.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BBg_qRHv.css">
   </head>
   <body>
     <div id="app">
@@ -28,6 +31,7 @@
           <button id="btnHelp" class="chip" title="操作说明 (H)">帮助 <kbd>H</kbd></button>
           <button id="btnCursor" class="chip" title="唤出 / 收回鼠标 (~)">唤出鼠标 <kbd>~</kbd></button>
           <button id="btnSound" class="chip" title="声音开关">声音：开</button>
+          <button id="btnQuality" class="chip chip-quality hidden" title="切换画质">画质：均衡</button>
         </div>
 
         <div id="areaTag"><span id="areaDot"></span><span id="areaName">星梦广场</span></div>
@@ -78,6 +82,27 @@
           <div id="rideHint">抓紧扶手，尽情尖叫！</div>
           <div class="ride-tip"><kbd>鼠标</kbd> 自由环顾四周 <span class="dot">·</span> 按 <kbd>~</kbd> 可唤出鼠标 <span class="dot">·</span> 到站后自动返回入口</div>
         </div>
+      </div>
+
+      <!-- mobile touch controls (shown only in touch mode) -->
+      <div id="touchUi" class="hidden">
+        <div id="stickZone">
+          <div id="stickBase"><div id="stickKnob"></div></div>
+          <div id="stickHint">拖动移动</div>
+        </div>
+        <div id="touchBtns">
+          <button id="tBtnInteract" class="tbtn tbtn-main hidden"><span id="tInteractLabel">互动</span></button>
+          <div class="tbtn-row">
+            <button id="tBtnProne" class="tbtn tbtn-sm">趴下</button>
+            <button id="tBtnCrouch" class="tbtn tbtn-sm">蹲下</button>
+          </div>
+          <div class="tbtn-row">
+            <button id="tBtnRun" class="tbtn">奔跑</button>
+            <button id="tBtnJump" class="tbtn tbtn-jump">跳跃</button>
+          </div>
+        </div>
+        <button id="tBtnExit" class="tbtn tbtn-exit">回入口</button>
+        <div id="lookHint">滑动屏幕转动视角</div>
       </div>
 
       <!-- big map -->
